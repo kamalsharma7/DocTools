@@ -80,30 +80,71 @@ Download from: https://github.com/oschwartz10612/poppler-windows/releases/
 
 ## Running the Application
 
-### Option 1: Run Both Services (Recommended for Testing)
+### Quick Start (3 Terminals)
 
 **Terminal 1 - Start FastAPI Backend:**
 ```bash
 cd /Users/kamalsharma/Documents/project1
+source venv/bin/activate
 python api/main.py
 ```
-
-The API will be available at `http://localhost:8000`
-- API Documentation: `http://localhost:8000/docs`
-- Alternative docs: `http://localhost:8000/redoc`
+✅ API available at: `http://localhost:8000`
+- Docs: `http://localhost:8000/docs`
 
 **Terminal 2 - Start Streamlit Frontend:**
 ```bash
 cd /Users/kamalsharma/Documents/project1
+source venv/bin/activate
 streamlit run app.py
 ```
+✅ UI available at: `http://localhost:8501`
 
-Streamlit will open in your browser at `http://localhost:8501`
+**Terminal 3 - Start Local Tunnel (ngrok):**
+```bash
+ngrok http 8501
+```
+✅ Share URL: `https://xxxx-yyyy.ngrok-free.app`
+
+---
+
+## Live Sharing with ngrok
+
+### Setup ngrok (One-time - 2 minutes)
+
+1. **Sign up at:** https://ngrok.com/signup (free - no credit card)
+2. **Get auth token:** https://dashboard.ngrok.com/get-started/your-authtoken
+3. **Configure ngrok:**
+```bash
+ngrok config add-authtoken YOUR_AUTH_TOKEN_HERE
+```
+
+### Share with Anyone
+
+1. **Start all 3 services** (as shown above)
+2. **Run ngrok in Terminal 3:**
+```bash
+ngrok http 8501
+```
+3. **Copy the URL** from ngrok output:
+```
+Forwarding: https://abc1234-xyz5678.ngrok-free.app -> http://localhost:8501
+```
+4. **Share on WhatsApp, Telegram, Email, etc.** - Anyone can open it!
+
+✅ **Features:**
+- No installation needed
+- Works on mobile & desktop
+- All 17 operations available
+- Real-time file processing
+- URL changes on restart (free tier)
+
+---
 
 ### Option 2: Using uvicorn for FastAPI
 
 ```bash
 cd /Users/kamalsharma/Documents/project1
+source venv/bin/activate
 uvicorn api.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
